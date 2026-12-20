@@ -31,6 +31,7 @@
                 <data android:scheme="https" android:host="hibira.io" android:pathPrefix="/portal/dashboard" />
                 <data android:scheme="https" android:host="hibira.io" android:pathPrefix="/portal/apps" />
                 <data android:scheme="https" android:host="hibira.io" android:pathPrefix="/portal/settings" />
+                <data android:scheme="https" android:host="hibira.io" android:pathPrefix="/portal/hibi" />
                 <data android:scheme="https" android:host="hibira.io" android:path="/portal/activity" />
                 <data android:scheme="https" android:host="hibira.io" android:path="/portal/team" />
                 <data android:scheme="https" android:host="hibira.io" android:path="/portal/api-tokens" />
