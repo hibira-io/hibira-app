@@ -39,6 +39,7 @@ test("portal links open the app", () => {
     'android:host="hibira.io" android:pathPrefix="/portal/approvals/inbox"',
     'android:host="approvals.hibira.io" android:pathPrefix="/inbox"',
     'android:path="/portal/reset-password"',
+    'android:pathPrefix="/portal/hibi"',
   ]) {
     assert.ok(manifest.includes(path), path);
   }
