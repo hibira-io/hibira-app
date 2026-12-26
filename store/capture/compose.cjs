@@ -13,7 +13,7 @@ const shots=['1-products','2-apps','3-inbox','4-request'];
    const size=X.h[i].length>44?84:(l==='vi'||l==='en'?92:100);
    await p.setContent(`<html lang="${X.locale}"><body style="margin:0;width:1320px;height:2868px;overflow:hidden;background:radial-gradient(120% 60% at 50% 0%,#F06A6E 0%,#E5484D 55%,#C93A3F 100%);font-family:${fonts[l]?fonts[l]+',':''}Inter,'Noto Sans',sans-serif">
     <h1 style="margin:0;position:absolute;top:170px;left:100px;right:100px;height:330px;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;font-size:${size}px;line-height:1.22;font-weight:800;letter-spacing:-0.01em;text-wrap:balance">${X.h[i].replace(/\n/g,'<br>')}</h1>
-    <div style="position:absolute;top:610px;left:110px;width:1100px;height:2390px;border-radius:72px;overflow:hidden;box-shadow:0 40px 120px rgba(80,0,10,.35),0 0 0 14px rgba(255,255,255,.18)"><img src="${img}" style="width:1100px;display:block"></div>
+    <div style="position:absolute;top:560px;left:110px;width:1100px;height:2250px;border-radius:72px;overflow:hidden;box-shadow:0 40px 120px rgba(80,0,10,.35),0 0 0 14px rgba(255,255,255,.18)"><img src="${img}" style="width:1100px;display:block"></div>
     </body></html>`);
    await p.evaluate(()=>document.fonts.ready);
    await p.screenshot({path:path.join(dir,`${i+1}.jpg`),type:'jpeg',quality:90});

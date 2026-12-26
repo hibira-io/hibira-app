@@ -29,7 +29,10 @@ code=re.search(r'page: (\d+)',lastmail(t1,'ops@')).group(1)
 c.post(B+'/admin/api/login/code',json={'email':'ops@hibira.example','pending':p,'code':code}).raise_for_status()
 c.headers['X-CSRF-Token']=c.get(B+'/admin/api/session').json()['csrf_token']
 c.post(B+f'/admin/api/accounts/{acct}/plan',json={'max_apps':10,'max_connections':5000,'daily_messages':20000000,'monthly_price':8900,'currency':'usd','note':'demo'}).raise_for_status()
-apps=[o.post(B+'/api/v1/apps',json={'name':n}).json() for n in ['Storefront','Order tracking','Live auction']]
+c.put(B+f'/admin/api/accounts/{acct}/chat-beta',json={'on':True}).raise_for_status()
+# The sign-up survey would open over the screens a minute after signing up.
+o.post(B+'/api/v1/me/survey',json={'skip':True}).raise_for_status()
+apps=[o.post(B+'/api/v1/apps',json={'name':n,'allowed_origins':['https://sakura-tea.example']}).json() for n in ['Storefront','Order tracking','Live auction']]
 # approvals
 a=requests.Session(); a.headers.update({'Origin':'http://approvals.localhost:8080','Host':'approvals.localhost:8080'})
 t2=time.time(); p=a.post(B+'/api/v1/login',json={'email':EMAIL,'locale':'en'}).json()['pending']
