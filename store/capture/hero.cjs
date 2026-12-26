@@ -15,7 +15,7 @@ const phones=[{x:180,y:900,r:-8},{x:1000,y:560,r:-3},{x:3369,y:560,r:3},{x:4190,
  for (const l of langs){
   const X=T[l]; const dir=path.join(outroot,X.asc); fs.mkdirSync(dir,{recursive:true});
   const ph=shots.map((s,i)=>{const img='data:image/png;base64,'+fs.readFileSync(path.join(__dirname,'raw',l,s+'.png')).toString('base64');const q=phones[i];
-   return `<div style="position:absolute;left:${q.x}px;top:${q.y}px;width:875px;height:1901px;border-radius:110px;overflow:hidden;transform:rotate(${q.r}deg);box-shadow:0 60px 160px rgba(80,0,10,.4),0 0 0 18px rgba(255,255,255,.18)"><img src="${img}" style="width:875px;display:block"></div>`;}).join('');
+   return `<div style="position:absolute;left:${q.x}px;top:${q.y}px;width:875px;height:1790px;border-radius:110px;overflow:hidden;transform:rotate(${q.r}deg);box-shadow:0 60px 160px rgba(80,0,10,.4),0 0 0 18px rgba(255,255,255,.18)"><img src="${img}" style="width:875px;display:block"></div>`;}).join('');
   const size=X.h[0].replace('\n','').length>22?112:124;
   await p.setContent(`<html lang="${X.locale}"><body style="margin:0;width:5244px;height:2950px;overflow:hidden;background:radial-gradient(70% 70% at 50% 35%,#F06A6E 0%,#E5484D 50%,#B9333A 100%);font-family:${fonts[l]?fonts[l]+',':''}Inter,'Noto Sans',sans-serif">
    ${ph}

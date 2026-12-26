@@ -12,6 +12,7 @@ and Thai fonts):
 2. Here: `python3 smtpsink.py mail &` (sign-in codes land in `mail/`), `./run.sh &` (a local server with the
    portal, Live Chat and Approvals in memory), `python3 seed.py` (the "Sakura Tea" account on a larger plan with
    three apps, and an Approvals workspace), `./traffic.sh &` (real connections and events on the apps).
+   Give the traffic a minute to ramp up to its 640 connections.
 3. `./all.sh en ja ko zh-TW zh-CN th vi` switches the account's language, gives the inbox that language's four
    requests (`texts.json`) and saves `raw/<lang>/*.png`.
 4. `node compose.cjs ../ios/screenshots en ja ko zh-TW zh-CN th vi` adds the frame and the headlines.
